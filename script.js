@@ -2779,3 +2779,144 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 // patient tesstimonial ends here
+
+
+
+
+
+/* ============================================================
+   GDC APPOINTMENT CONTACT MODAL
+   - Works with the existing #openAppointmentModal button.
+   - Also supports any trigger with data-gdc-appointment-open.
+   - Does not modify site navigation, header, or footer scripts.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  function initGdcAppointmentModal() {
+    const modal = document.getElementById("gdcAppointmentModal");
+    if (!modal) {
+      console.error("GDC appointment modal: #gdcAppointmentModal was not found.");
+      return;
+    }
+
+    if (modal.dataset.gdcAppointmentInitialized === "true") return;
+    modal.dataset.gdcAppointmentInitialized = "true";
+
+    const dialog = modal.querySelector(".gdc-appointment-modal__dialog");
+    let previousFocusElement = null;
+    let previousBodyOverflow = "";
+
+    function getFocusableElements() {
+      return Array.from(
+        modal.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter(function (element) {
+        return element.getClientRects().length > 0;
+      });
+    }
+
+    function open() {
+      if (modal.classList.contains("gdc-appointment-modal--open")) return;
+
+      previousFocusElement = document.activeElement;
+      previousBodyOverflow = document.body.style.overflow;
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+
+      // Reflow allows the browser to apply the fade/scale entrance transition.
+      void modal.offsetWidth;
+      modal.classList.add("gdc-appointment-modal--open");
+
+      const closeButton = modal.querySelector(
+        ".gdc-appointment-modal__icon-close"
+      );
+      if (closeButton) closeButton.focus();
+      else if (dialog) dialog.focus();
+    }
+
+    function close() {
+      if (!modal.classList.contains("gdc-appointment-modal--open")) return;
+
+      modal.classList.remove("gdc-appointment-modal--open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = previousBodyOverflow;
+
+      if (
+        previousFocusElement &&
+        typeof previousFocusElement.focus === "function" &&
+        document.contains(previousFocusElement)
+      ) {
+        previousFocusElement.focus();
+      }
+    }
+
+    // Optional public API for opening/closing from other site scripts.
+    window.GDCAppointmentModal = { open: open, close: close };
+
+    // Delegated click handling allows multiple appointment triggers.
+    document.addEventListener("click", function (event) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const openTrigger = target.closest(
+        "[data-gdc-appointment-open], #openAppointmentModal, #gdcAppointmentOpen"
+      );
+      if (openTrigger) {
+        event.preventDefault();
+        open();
+        return;
+      }
+
+      const closeTrigger = target.closest("[data-gdc-appointment-close]");
+      if (closeTrigger && modal.contains(closeTrigger)) {
+        event.preventDefault();
+        close();
+      }
+    });
+
+    // Close when the user clicks the backdrop, but not the dialog itself.
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) close();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (!modal.classList.contains("gdc-appointment-modal--open")) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = getFocusableElements();
+        if (!focusable.length) {
+          event.preventDefault();
+          if (dialog) dialog.focus();
+          return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGdcAppointmentModal, {
+      once: true
+    });
+  } else {
+    initGdcAppointmentModal();
+  }
+})();

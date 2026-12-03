@@ -133,7 +133,6 @@
         aria-expanded="false"
         aria-controls="main-navigation"
       >
-        &#9776;
       </button>
 
     </div>
@@ -147,7 +146,112 @@
      APPOINTMENT MODAL
      ========================================================= -->
 
+
+              <!-- GDC contact-only appointment modal. Include this block ONCE per page. -->
 <div
+  class="gdc-appointment-modal__overlay"
+  id="gdcAppointmentModal"
+  aria-hidden="true"
+>
+  <div
+    class="gdc-appointment-modal__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gdcAppointmentTitle"
+    aria-describedby="gdcAppointmentIntro"
+    tabindex="-1"
+  >
+    <button
+      type="button"
+      class="gdc-appointment-modal__icon-close"
+      data-gdc-appointment-close
+      aria-label="Close appointment details"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+
+    <!-- Use divs rather than header/section/footer elements so the site's
+         global header, section and footer styles cannot leak into this modal. -->
+    <div class="gdc-appointment-modal__header">
+      <span class="gdc-appointment-modal__eyebrow">DR. GUPTA'S DENTAL CLINIC</span>
+      <h2 class="gdc-appointment-modal__title" id="gdcAppointmentTitle">
+        Book an Appointment
+      </h2>
+      <p class="gdc-appointment-modal__intro" id="gdcAppointmentIntro">
+        We look forward to welcoming you. Contact our clinic to enquire about appointment availability or visit us at South Extension.
+      </p>
+    </div>
+
+    <div class="gdc-appointment-modal__contact-grid">
+      <div class="gdc-appointment-modal__contact-card">
+        <span class="gdc-appointment-modal__label">Call the clinic</span>
+        <a class="gdc-appointment-modal__value" href="tel:+919990880975">
+          +91 99908 80975
+        </a>
+      </div>
+
+      <div class="gdc-appointment-modal__contact-card">
+        <span class="gdc-appointment-modal__label">WhatsApp</span>
+        <a
+          class="gdc-appointment-modal__value gdc-appointment-modal__action-link"
+          href="https://wa.me/919990880975"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chat with the clinic <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="gdc-appointment-modal__contact-card">
+        <span class="gdc-appointment-modal__label">Landline</span>
+        <a class="gdc-appointment-modal__value" href="tel:+911142220392">
+          +91 11 4222 0392
+        </a>
+      </div>
+
+      <div class="gdc-appointment-modal__contact-card">
+        <span class="gdc-appointment-modal__label">Visiting hours</span>
+        <p class="gdc-appointment-modal__value">
+          Monday–Saturday<br>
+          10:00 AM–7:00 PM
+        </p>
+      </div>
+
+      <div class="gdc-appointment-modal__contact-card gdc-appointment-modal__contact-card--wide">
+        <span class="gdc-appointment-modal__label">Visit the clinic</span>
+        <p class="gdc-appointment-modal__value">
+          H-30, Upper Ground Floor,<br>
+          South Extension Part 1,<br>
+          New Delhi – 110049, India
+        </p>
+        <a
+          class="gdc-appointment-modal__directions"
+          href="https://www.google.com/maps/search/?api=1&amp;query=H-30%2C%20Upper%20Ground%20Floor%2C%20South%20Extension%20Part%201%2C%20New%20Delhi%20110049%2C%20India"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get directions <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="gdc-appointment-modal__note">
+      To confirm a suitable appointment time, please call or message the clinic directly.
+    </p>   
+    <div class="gdc-appointment-modal__footer">
+      <button
+        type="button"
+        class="gdc-appointment-modal__close-button"
+        data-gdc-appointment-close
+      >
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- <div
   class="appointment-modal-overlay"
   id="appointmentModal"
   aria-hidden="true"
@@ -246,7 +350,7 @@
 
   </div>
 
-</div>
+</div> -->
  
 <main>
 
